@@ -1,2 +1,16 @@
-<h1>Todos#index</h1>
-<p>Find me in app/views/todos/index.html.erb</p>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Todoリスト</title>
+  </head>
+  <body>
+    <h1>📝 Todoリスト</h1>
+
+    <%# 投稿フォーム %>
+    <%= form_with url: todos_path, method: :post do |f| %>
+      <%= f.text_field :title, placeholder: "やること..." %>
+      <%= f.submit "追加" %>
+    <% end %>
+
+    <%# Todo一覧 %>
+    <ul>
